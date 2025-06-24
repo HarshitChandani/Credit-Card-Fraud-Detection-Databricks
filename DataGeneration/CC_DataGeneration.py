@@ -50,10 +50,10 @@ class SyntheticDataGenerator:
          parentPrimaryKey: str,
          childForeignKey: str,
          datasetLength: int
-   ):
+   ) -> dict[str,Any]:
          
          data = []
-         pandas_parentDataset = DataFrame(parentDataset)
+         pandas_parentDataset = DataFrame(parentData)
          parentDatasetPrimaryKeys = pandas_parentDataset[parentPrimaryKey].tolist()
 
          for _ in range(datasetLength):
@@ -65,4 +65,3 @@ class SyntheticDataGenerator:
             data.append(record)
 
          return data
-      

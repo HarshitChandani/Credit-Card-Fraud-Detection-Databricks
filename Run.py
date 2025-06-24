@@ -32,7 +32,7 @@ if __name__ == "__main__":
    customerParentDict = generator.generateData(
       attributes=customer_attribute,
       datasetLength=100)
-
+   
    transactionChildDf = generator.generateParentDependentChildData(
       parentData = customerParentDict,
       childAttributes = transaction_attributes,
