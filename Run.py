@@ -1,4 +1,4 @@
-from CC_DataGeneration import SyntheticDataGenerator
+from DataGeneration.CC_DataGeneration import SyntheticDataGenerator
 
 if __name__ == "__main__":
    
@@ -29,17 +29,14 @@ if __name__ == "__main__":
       "MerchantLongitude": generator.getFakerAttribute(key="Geo_Longitude")
    }
 
-   customerParentDf = generator.generateData(
+   customerParentDict = generator.generateData(
       attributes=customer_attribute,
       datasetLength=100)
 
    transactionChildDf = generator.generateParentDependentChildData(
-      parentDataset = customerParentDf,
+      parentData = customerParentDict,
       childAttributes = transaction_attributes,
       parentPrimaryKey = "CreditCardNumber",
       childForeignKey = "CreditCardNumber",
       datasetLength = 200
    )
-
-   customerParentDf.to_csv("bank_customers.csv",header=True)
-   transactionChildDf.to_csv("bank_transactions.csv",header=True)
