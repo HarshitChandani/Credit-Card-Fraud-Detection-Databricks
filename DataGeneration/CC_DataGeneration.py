@@ -19,15 +19,10 @@ class SyntheticDataGenerator:
       self.faker.add_provider(address)
 
    def getFakerAttribute(self,key: str):
-      
-      try:
-         if (key is None) or (key not in attributes.keys()):
-            raise KeyError(f'Invalid Key: {key}')
-      
-         return attributes[key]
-
-      except Exception as e:
-         print(e)
+      if (key is None) or (key not in attributes.keys()):
+         raise KeyError(f'Invalid Key: {key}')
+   
+      return attributes[key]
 
    def generateData(
          self,
@@ -51,7 +46,6 @@ class SyntheticDataGenerator:
          childForeignKey: str,
          datasetLength: int
    ) -> dict[str,Any]:
-         
          data = []
          pandas_parentDataset = DataFrame(parentData)
          parentDatasetPrimaryKeys = pandas_parentDataset[parentPrimaryKey].tolist()
