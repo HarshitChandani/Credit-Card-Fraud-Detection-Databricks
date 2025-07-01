@@ -1,0 +1,50 @@
+- check:
+    function: is_not_null
+    for_each_column:
+      - SSN
+      - CreditCardNumber
+      - CreditCardExpiryDate
+      - CreditCardProvider
+      - CreditCardPin
+      - ZipCode
+  criticality: error
+
+- check:
+    function: is_in_list
+    arguments:
+      column: Gender
+      allowed: 
+        - F
+        - M
+  criticality: error
+
+- check:
+    function: is_unique
+    arguments:
+      columns:
+        - SSN
+        - CreditCardNumber
+  criticality: error
+
+- check: 
+    function: is_in_list
+    arguments:
+      column: CreditCardProvider
+      allowed:
+        - VISA 16 digit
+        - VISA 13 digit
+        - Diners Club / Carte Blanche
+        - American Express
+        - Maestro
+        - Mastercard
+        - JCB 16 digit
+        - VISA 19 digit
+        - JCB 15 digit
+        - Discover 
+  criticality: error
+
+- check:
+    function: is_not_null
+    arguments:
+      column: Date_Of_Birth
+  criticality: error
