@@ -9,6 +9,7 @@ from constants import DQ_QUARANTINE_RESULT_PATH,DQ_RULES_YML_PATH
 import os
 from pyspark.sql import SparkSession
 from pyspark.dbutils import DBUtils
+from databricks.labs.dqx.config import OutputConfig
 
 class DqChecks:
     def __init__(self):
@@ -51,10 +52,14 @@ class DqChecks:
         return df.write.format(format).save(final_path)
 
     def __saveValidDqResultsInDelta(self,df: DataFrame,table:str,mode: str):
+        
         self.__engine.save_results_in_table(
             output_df=df,
-            output_table=table,
-            output_table_mode=mode
+            output_config=OutputConfig(
+                location=table,
+                mode=mode,
+                options={"mergeSchema": "true"}
+            )
         )
         
     def checkTableExistForDq(self, tables: set):
@@ -69,7 +74,7 @@ class DqChecks:
         return self.__engine.validate_checks(checks)
 
     def runDqChecks(self, tables: set):
-        
+
         dq_test_metadata = []
         for table in tables:
             dq_checks = self.__loadDqCheck(table=table)

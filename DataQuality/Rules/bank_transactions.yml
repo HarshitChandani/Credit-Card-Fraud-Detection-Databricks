@@ -1,0 +1,19 @@
+- check:
+    function: is_not_null
+    for_each_column:
+      - CreditCardNumber
+      - TransactionId
+      - TransactionDateTime
+      - TransactionLongitude
+      - TransactionLatitude
+      - TransactionAmount
+      - MerchantLatitude
+      - MerchantLongitude
+  criticality: error
+
+- check:
+    function: is_unique
+    arguments:
+      columns:
+        - CreditCardNumber
+  criticality: error

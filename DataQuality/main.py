@@ -14,9 +14,7 @@ if __name__ == "__main__":
         ingested_tables = json.loads(sys.argv[2])
         dq = DqChecks()
         available_tables,unavailables_tables = dq.checkTableExistForDq(tables=set(ingested_tables))
-
         dq.runDqChecks(tables=available_tables)
-        
         
         print(f"These tables are not available for data quality checks {unavailables_tables}")
 

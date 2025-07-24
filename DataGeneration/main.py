@@ -29,7 +29,6 @@ if __name__ == "__main__":
          data_ingested_tables.append(key)
          dbutils.jobs.taskValues.set(key="data_ingested_tables",value=data_ingested_tables)
          
-
       print("Data Generated successfully...")
 
    except Exception as exception:
