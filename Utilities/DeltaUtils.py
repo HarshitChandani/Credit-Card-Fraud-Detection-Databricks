@@ -15,14 +15,21 @@ class DeltaTableOperations:
         except AnalysisException:
             return False
 
-    def writeToTable(self, schema, data: list[dict[str, str]], mode: str = "append") -> bool:
+    def writeToTable(
+    self, schema, data: list[dict[str, str]] | DataFrame, mode: str = "append"
+) -> bool:
         try:
-            df = self.spark.createDataFrame(data=data, schema=schema)
+            # Always set df
+            if isinstance(data, DataFrame):
+                df = data
+            else:
+                df = self.spark.createDataFrame(data=data, schema=schema)
+
             if not self.isTableExists():
                 df.write.format("delta").mode("overwrite").saveAsTable(self.table)
             else:
                 df.write.format("delta").mode(mode).saveAsTable(self.table)
-                
+
             return True
         except Exception as exception:
             raise exception

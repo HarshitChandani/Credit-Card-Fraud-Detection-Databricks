@@ -15,5 +15,5 @@
     function: is_unique
     arguments:
       columns:
-        - CreditCardNumber
+        - TransactionId
   criticality: error

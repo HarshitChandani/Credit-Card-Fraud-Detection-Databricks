@@ -4,7 +4,7 @@ from Models import CustomerModel,TransactionModel
 generator = SyntheticDataGenerator()
 mappings = {
     "bank_customers": {
-        "length": 100,
+        "length": 500,
         "attributes": {
             "SSN": generator.getFakerAttribute(key="Id"),
             "CreditCardNumber": generator.getFakerAttribute(key="CreditCard_Number"),
@@ -25,7 +25,7 @@ mappings = {
         "model": CustomerModel.schema
     },
     "bank_transactions": {
-        "length": 200,
+        "length": 700,
         "attributes": {
             "TransactionId": generator.getFakerAttribute(key="Id"),
             "TransactionDateTime": generator.getFakerAttribute(key="DateTime_datetime"),

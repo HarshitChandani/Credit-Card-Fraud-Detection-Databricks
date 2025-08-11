@@ -74,11 +74,11 @@ class DqChecks:
         return self.__engine.validate_checks(checks)
 
     def runDqChecks(self, tables: set):
-
+          
         dq_test_metadata = []
         for table in tables:
             dq_checks = self.__loadDqCheck(table=table)
-            if self.validateDqCheck(dq_checks): 
+            if self.validateDqCheck(dq_checks):
                 dataframe = self.__loadTable(table=table)
                 valid_df,quarantine_df = self.__engine.apply_checks_by_metadata_and_split(df=dataframe,checks=dq_checks)
                 self.__saveQuarantineDqResultsInJson(df=quarantine_df,table=table)

@@ -28,7 +28,7 @@ if __name__ == "__main__":
          deltaTableInstance.writeToTable(schema=value["model"],data=dataset_dict[key],mode="append")
          data_ingested_tables.append(key)
          dbutils.jobs.taskValues.set(key="data_ingested_tables",value=data_ingested_tables)
-         
+      
       print("Data Generated successfully...")
 
    except Exception as exception:
